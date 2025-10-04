@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung Thu - Trái Tim Ấm Áp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            position: relative;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ffd27a;
+            text-shadow: 0 0 10px rgba(255, 210, 122, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ff9f1c;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .heart-container {
+            width: 100%;
+            height: 70vh;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .description {
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            margin-bottom: 30px;
+        }
+        
+        .description h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #ffd27a;
+            margin-bottom: 15px;
+        }
+        
+        .description p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .moon-cake {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #ffd27a, #ff9f1c);
+            border-radius: 50%;
+            position: relative;
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(255, 210, 122, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            color: #8b4513;
+        }
+        
+        .moon-cake::before {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid #8b4513;
+            opacity: 0.3;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background: rgba(0, 0, 0, 0.7);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .heart-container {
+                height: 50vh;
+            }
+            
+            .description {
+                padding: 15px;
+            }
+            
+            .description h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Trung Thu Ấm Áp</h1>
+            <p class="subtitle">Gửi trao yêu thương qua từng nhịp đập trái tim</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <div class="heart-container" id="container"></div>
+            
+            <div class="description">
+                <h2>Lời Chúc Trung Thu</h2>
+                <p>Trung Thu là dịp để sum vầy, để trao nhau những lời chúc tốt đẹp nhất. Dưới ánh trăng rằm tỏa sáng, những trái tim như hòa chung nhịp đập, lan tỏa yêu thương đến mọi người.</p>
+                <p>Chúc bạn một mùa Trung Thu an lành, hạnh phúc và ấm áp bên gia đình và những người thân yêu!</p>
+                
+                <div class="moon-cake">
+                    Bánh Trung Thu
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Trung Thu 2023 - Trái Tim Ấm Áp | Thiết kế với ❤️ bằng Three.js</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script>
+        const container = document.getElementById("container");
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 2000);
+        camera.position.set(0, 0, 60);
+        
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+        
+        window.addEventListener("resize", () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+        
+        scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+        const light = new THREE.PointLight(0xfff2c8, 1.6, 500);
+        light.position.set(40, 40, 80);
+        scene.add(light);
+
+        // Tạo trái tim
+        function heartParam(t) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+            return [x * 0.9, y * 0.9];
+        }
+        
+        const N = 3500;
+        const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), size = new Float32Array(N);
+        
+        for (let i = 0; i < N; i++) {
+            const t = Math.random() * Math.PI * 2;
+            const r = Math.pow(Math.random(), 0.9);
+            const [hx, hy] = heartParam(t);
+            
+            pos[3 * i] = hx * (0.7 + (Math.random() - 0.5) * 0.2) * r;
+            pos[3 * i + 1] = hy * (0.7 + (Math.random() - 0.5) * 0.2) * r * 0.9;
+            pos[3 * i + 2] = (Math.random() - 0.5) * 3;
+            
+            col[3 * i] = 1;
+            col[3 * i + 1] = 0.85;
+            col[3 * i + 2] = 0.2;
+            
+            size[i] = 1 + Math.random() * 1.5;
+        }
+        
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geom.setAttribute("customColor", new THREE.BufferAttribute(col, 3));
+        geom.setAttribute("size", new THREE.BufferAttribute(size, 1));
+        
+        const mat = new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            vertexShader: `
+                attribute float size;
+                attribute vec3 customColor;
+                varying vec3 vColor;
+                void main() {
+                    vColor = customColor;
+                    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+                    gl_PointSize = size * (280.0 / -mv.z);
+                    gl_Position = projectionMatrix * mv;
+                }
+            `,
+            fragmentShader: `
+                varying vec3 vColor;
+                void main() {
+                    vec2 c = gl_PointCoord - vec2(0.5);
+                    float d = length(c);
+                    float a = smoothstep(0.5, 0.0, d);
+                    gl_FragColor = vec4(vColor, a * 0.95);
+                    gl_FragColor.rgb += vec3(1.2, 0.9, 0.4) * (1.0 - a) * 0.12;
+                }
+            `
+        });
+        
+        const heart = new THREE.Points(geom, mat);
+        heart.scale.set(1.6, 1.6, 1.6);
+        scene.add(heart);
+
+        // Hiệu ứng nhấp nháy màu sắc
+        let t0 = performance.now();
+        
+        function hsvToRgb(h, s, v) {
+            h %= 360;
+            const c = v * s;
+            const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+            const m = v - c;
+            let r = 0, g = 0, b = 0;
+            
+            if (h < 60) {
+                r = c;
+                g = x;
+            } else if (h < 120) {
+                r = x;
+                g = c;
+            } else if (h < 180) {
+                g = c;
+                b = x;
+            } else if (h < 240) {
+                g = x;
+                b = c;
+            } else if (h < 300) {
+                r = x;
+                b = c;
+            } else {
+                r = c;
+                b = x;
+            }
+            
+            return [r + m, g + m, b + m];
+        }
+
+        // Tạo vòng chữ
+        const texts = [
+            "Bé Xuân trung thu vui vẻ~~", "Bé Xuân trung thu ấm áp :))", "Bé Xuân trung thu hạnh phúc :vv",
+            "Trung thu an lành^^", "Trung thu rực rỡ:>", "Trung thu sum vầy<3"
+        ];
+        
+        function makeText(txt, cols) {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const fs = 64;
+            ctx.font = fs + "px 'Great Vibes', serif";
+            const w = ctx.measureText(txt).width + 40;
+            canvas.width = w;
+            canvas.height = fs + 20;
+            ctx.font = fs + "px 'Great Vibes', serif";
+            
+            const grad = ctx.createLinearGradient(0, 0, w, 0);
+            grad.addColorStop(0, cols[0]);
+            grad.addColorStop(0.5, cols[1]);
+            grad.addColorStop(1, cols[2]);
+            
+            ctx.shadowColor = "rgba(255, 200, 150, 0.5)";
+            ctx.shadowBlur = 15;
+            ctx.fillStyle = grad;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(txt, w / 2, canvas.height / 2);
+            
+            const tex = new THREE.CanvasTexture(canvas);
+            const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+            const spr = new THREE.Sprite(mat);
+            spr.scale.set(canvas.width * 0.04, canvas.height * 0.04, 1);
+            
+            return spr;
+        }
+        
+        const colors = [
+            ["#ffd27a", "#ff9f1c", "#ff6b6b"],
+            ["#ffd7e0", "#ff9fe3", "#d19cff"],
+            ["#ffe9a8", "#ffd166", "#ff9f1c"]
+        ];
+        
+        const ringsData = [
+            { r: 16, y: -10, speed: 0.005 },
+            { r: 22, y: -13, speed: -0.004 }
+        ];
+        
+        const group = new THREE.Group();
+        scene.add(group);
+        
+        ringsData.forEach((cfg, i) => {
+            const ring = new THREE.Group();
+            for (let j = 0; j < 12; j++) {
+                const txt = texts[(j + i * 3) % texts.length];
+                const spr = makeText(txt, colors[j % colors.length]);
+                const ang = (j / 12) * Math.PI * 2;
+                spr.position.set(Math.cos(ang) * cfg.r, cfg.y, Math.sin(ang) * cfg.r);
+                spr.userData = { ang: ang, speed: cfg.speed, rad: cfg.r, y: cfg.y };
+                ring.add(spr);
+            }
+            group.add(ring);
+        });
+
+        // Vòng lặp animation
+        function animate(now) {
+            const dt = (now - t0) / 1000;
+            t0 = now;
+            
+            // Hiệu ứng trái tim đập
+            const s = 1 + Math.sin(now * 0.002) * 0.02;
+            heart.scale.set(s * 1.6, s * 1.6, s * 1.6);
+            
+            // Hiệu ứng màu sắc
+            const cols = geom.getAttribute("customColor");
+            const phase = now * 0.0004;
+            
+            for (let i = 0; i < N; i++) {
+                const c1 = hsvToRgb((phase * 60 + i * 0.05) % 360, 0.8, 1);
+                cols.array[3 * i] = c1[0];
+                cols.array[3 * i + 1] = c1[1];
+                cols.array[3 * i + 2] = c1[2];
+            }
+            cols.needsUpdate = true;
+            
+            // Xoay vòng chữ
+            group.children.forEach(r => {
+                r.children.forEach(s => {
+                    s.userData.ang += s.userData.speed;
+                    s.position.x = Math.cos(s.userData.ang) * s.userData.rad;
+                    s.position.z = Math.sin(s.userData.ang) * s.userData.rad;
+                    s.lookAt(camera.position);
+                });
+            });
+            
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        
+        requestAnimationFrame(animate);
+    </script>
+</body>
+</html>
